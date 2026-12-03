@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo de site de casamento: demonstração</title>
+    <meta name="description" content="Demonstração de um modelo de site de casamento com lista de presentes, carrinho, Pix fictício, confirmação de presença e painel do administrador. Dados fictícios.">
+    <link rel="icon" href="img/monograma.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Italianno&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/demo.css">
+</head>
+<body class="is-cover">
+
+<div class="demo-banner" role="note">
+    <span class="demo-banner-text"><strong>Modo demonstração:</strong> nenhum pagamento é real</span>
+    <button type="button" class="demo-reset" id="demoReset">Reiniciar demo</button>
+</div>
+
+<!-- ============ CAPA ============ -->
+<section class="cover" id="capa" data-view="capa" aria-labelledby="coverTitle">
+    <div class="cover-inner">
+        <img src="img/monograma.svg" alt="" class="cover-monogram" width="120" height="120">
+        <p class="cover-kicker">Apresentação</p>
+        <h1 id="coverTitle">Modelo de site de casamento: demonstração</h1>
+        <p class="cover-lead">Um passeio guiado de 6 etapas pelos recursos do site: página inicial, história do casal, lista de presentes, carrinho com Pix fictício, área do convidado e painel do administrador.</p>
+        <p class="cover-lead cover-small">Nomes, fotos e valores são fictícios. Tudo roda no seu navegador: nada é enviado a um servidor.</p>
+        <a class="cover-start" href="#inicio" id="startTour">Iniciar apresentação</a>
+    </div>
+</section>
+
+<!-- ============ NAVEGAÇÃO ============ -->
+<nav class="site-nav" aria-label="Navegação principal">
+    <a class="site-brand" href="#inicio" aria-label="Clara e Miguel, página inicial">
+        <img src="img/monograma.svg" alt="" class="site-logo" width="44" height="44">
+        <span class="site-brand-name">Clara &amp; Miguel</span>
+    </a>
+    <div class="site-nav-controls">
+        <div class="site-nav-links">
+            <a href="#inicio" data-nav="inicio">Início</a>
+            <a href="#historia" data-nav="historia">História</a>
+            <a href="#presentes" data-nav="presentes">Presentes</a>
+            <a class="site-nav-cart" href="#carrinho" data-nav="carrinho" aria-label="Carrinho de presentes">
+                <svg class="site-nav-cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"></path>
+                    <circle cx="10" cy="21" r="1"></circle>
+                    <circle cx="18" cy="21" r="1"></circle>
+                </svg>
+                <span class="cart-badge" id="cartBadge" hidden>0</span>
+            </a>
+            <a href="#convidado" data-nav="convidado" class="site-nav-login" id="navGuest">Entrar</a>
+            <a href="#admin" data-nav="admin">Painel</a>
+        </div>
+    </div>
+</nav>
+
+<div class="messages" id="messages" aria-live="polite"></div>
+
+<main id="app">
+
+<!-- ============ 1. INÍCIO ============ -->
+<section class="view" id="view-inicio" data-view="inicio" hidden>
+    <header class="hero">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Clara &amp; Miguel</h1>
+                <p class="tagline">Uma história de amor inesquecível</p>
+            </div>
+        </div>
+    </header>
+    <section class="contagem-container">
+        <div class="countdown-container">
+            <h2 class="some">Faltam apenas...</h2>
+            <div class="countdown">
+                <div class="time-box"><span id="days">00</span><p>Dias</p></div>
+                <div class="time-box"><span id="hours">00</span><p>Horas</p></div>
+                <div class="time-box"><span id="minutes">00</span><p>Minutos</p></div>
+                <div class="time-box"><span id="seconds">00</span><p>Segundos</p></div>
+            </div>
+            <p class="event-date">Sábado, 18 de setembro de 2027 · Cidade Exemplo</p>
+        </div>
+    </section>
+    <div class="container">
+        <section class="carousel-section">
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev-btn" type="button" aria-label="Foto anterior">
+                    <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="image-carousel">
+                    <div class="carousel-item"><img src="img/fotos/inicio-1-maos.webp" alt="Noivos de mãos dadas" decoding="async"></div>
+                    <div class="carousel-item"><img src="img/fotos/inicio-2-alianca.webp" alt="Aliança dourada sobre tecido branco" loading="lazy" decoding="async"></div>
+                    <div class="carousel-item"><img src="img/fotos/inicio-3-campo.webp" alt="Casal recém-casado em um jardim" loading="lazy" decoding="async"></div>
+                    <div class="carousel-item"><img src="img/fotos/inicio-4-buque.webp" alt="Buquê de rosas" loading="lazy" decoding="async"></div>
+                    <div class="carousel-item"><img src="img/fotos/inicio-5-maos-dadas.webp" alt="Mãos dadas ao pôr do sol" loading="lazy" decoding="async"></div>
+                </div>
+                <button class="carousel-btn next-btn" type="button" aria-label="Próxima foto">
+                    <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+        </section>
+        <p class="texto-inicial">Criamos este site para compartilhar com vocês os detalhes do nosso casamento. Aqui vocês encontram a nossa história, a lista de presentes e a área para confirmar presença. Aguardamos vocês no nosso grande dia!</p>
+        <section class="actions">
+            <a href="#historia" class="btn-secondary">Relembre nossa história</a>
+            <a href="#presentes" class="btn-secondary">Lista de presentes</a>
+            <a href="#convidado" class="btn-secondary">Confirme sua presença</a>
+        </section>
+    </div>
+</section>
+
+<!-- ============ 2. NOSSA HISTÓRIA ============ -->
+<section class="view" id="view-historia" data-view="historia" hidden>
+    <div class="page-card story-container">
+        <section class="carousel-section">
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev-btn" type="button" aria-label="Foto anterior">
+                    <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="image-carousel">
+                    <div class="carousel-item"><img src="img/fotos/historia-1-estrada.webp" alt="Casal caminhando abraçado em uma estrada" loading="lazy" decoding="async"></div>
+                    <div class="carousel-item"><img src="img/fotos/historia-2-caminho.webp" alt="Casal caminhando em uma colina ao entardecer" loading="lazy" decoding="async"></div>
+                    <div class="carousel-item"><img src="img/fotos/historia-3-anel.webp" alt="Anel de noivado sobre flores" loading="lazy" decoding="async"></div>
+                </div>
+                <button class="carousel-btn next-btn" type="button" aria-label="Próxima foto">
+                    <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+        </section>
+        <div class="story-text">
+            <h1>Nossa história</h1>
+            <p class="story-subtitle">Clara e Miguel, um encontro fictício</p>
+            <p>Clara e Miguel se conheceram numa tarde de chuva, dividindo o último guarda-chuva disponível na saída de uma livraria. A conversa sobre o livro que os dois queriam comprar durou mais do que a chuva.</p>
+            <p>Vieram os cafés de domingo, as viagens de estrada e uma lista de lugares que queriam conhecer juntos. Depois de alguns anos, numa caminhada ao pôr do sol, veio o pedido.</p>
+            <p>Agora queremos celebrar esse novo capítulo com as pessoas que fazem parte da nossa história.</p>
+            <p class="story-note">Texto de exemplo: o casal pode substituir por sua própria história.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 3. LISTA DE PRESENTES ============ -->
+<section class="view" id="view-presentes" data-view="presentes" hidden>
+    <div class="page-wrap">
+        <h1 class="page-title">Lista de presentes</h1>
+        <p class="gift-intro">Escolha um presente e adicione ao carrinho. Na demonstração, o pagamento é apenas simulado.</p>
+        <p class="load-error" id="giftsError" hidden>Não foi possível carregar a lista de presentes. Abra o site por um servidor (por exemplo, o GitHub Pages) em vez de abrir o arquivo diretamente.</p>
+        <ul class="presentes-list" id="giftList" aria-live="polite"></ul>
+    </div>
+</section>
+
+<!-- ============ 4. CARRINHO E PAGAMENTO ============ -->
+<section class="view" id="view-carrinho" data-view="carrinho" hidden>
+    <div class="page-wrap">
+        <h1 class="page-title">Carrinho e pagamento</h1>
+        <div class="page-card">
+            <div id="cartEmpty" class="cart-empty">
+                <p>Seu carrinho está vazio.</p>
+                <button type="button" class="btn-primary" id="cartAddSample">Adicionar um presente de exemplo</button>
+                <a href="#presentes" class="text-link">Ver lista de presentes</a>
+            </div>
+            <div id="cartFilled" hidden>
+                <table class="data-table cart-table">
+                    <thead><tr><th scope="col">Presente</th><th scope="col">Valor</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead>
+                    <tbody id="cartItems"></tbody>
+                    <tfoot><tr><th scope="row">Total</th><td id="cartTotal" colspan="2">R$ 0,00</td></tr></tfoot>
+                </table>
+                <form class="checkout-form" id="checkoutForm" novalidate>
+                    <label for="buyerName">Seu nome (aparece para os noivos)</label>
+                    <input type="text" id="buyerName" name="buyerName" autocomplete="name" placeholder="Ex.: Gabriel Exemplo" required>
+                    <p class="field-error" id="buyerError" hidden>Informe um nome para continuar.</p>
+                    <button type="submit" class="btn-primary">Pagar com Pix (fictício)</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="page-card pix-card" id="pixCard" hidden>
+            <h2>Pagamento via Pix: fictício</h2>
+            <p class="demo-payment-note">Este QR é ilustrativo. Ele não contém chave nem código Pix e não pode ser pago.</p>
+            <img src="img/qr-ficticio.svg" alt="QR ilustrativo marcado como fictício, sem dados de pagamento" class="pix-qr" width="232" height="232">
+            <p class="pix-total">Valor: <strong id="pixValue">R$ 0,00</strong></p>
+            <label for="pixCode">Código "copia e cola" (exemplo sem validade)</label>
+            <input type="text" id="pixCode" readonly value="DEMONSTRACAO-SEM-VALOR-NAO-E-UM-CODIGO-PIX">
+            <div class="modal-actions">
+                <button type="button" class="btn-confirm" id="simulatePay">Simular pagamento</button>
+                <button type="button" class="btn-cancel" id="cancelPay">Cancelar</button>
+            </div>
+        </div>
+
+        <div class="page-card" id="orderDone" hidden>
+            <h2>Obrigado pelo presente!</h2>
+            <p>Pedido <strong id="orderId"></strong> registrado como <strong>pago (simulado)</strong>. Ele aparece no painel do administrador desta demonstração.</p>
+            <a href="#admin" class="text-link">Ver no painel do administrador</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 5. ÁREA DO CONVIDADO ============ -->
+<section class="view" id="view-convidado" data-view="convidado" hidden>
+    <div class="page-wrap">
+        <h1 class="page-title">Área do convidado</h1>
+        <div class="page-card login-card" id="loginCard">
+            <p class="login-help">Somente convidados cadastrados pelos noivos entram aqui. Use a conta fictícia abaixo.</p>
+            <p class="demo-credentials">Usuário <code id="demoUser">convidado_demo</code> · senha <code id="demoPass">demo123</code>
+                <button type="button" class="text-button" id="fillDemo">Preencher para mim</button></p>
+            <form id="loginForm" novalidate>
+                <label for="loginUser">Usuário</label>
+                <input type="text" id="loginUser" autocomplete="username" required>
+                <label for="loginPass">Senha</label>
+                <input type="password" id="loginPass" autocomplete="current-password" required>
+                <p class="field-error" id="loginError" hidden>Usuário ou senha incorretos.</p>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+        </div>
+        <div class="page-card guest-card" id="guestCard" hidden>
+            <p class="guest-hello">Olá, <strong id="guestName"></strong>!</p>
+            <div class="location-grid">
+                <section>
+                    <h2>Cerimônia</h2>
+                    <p><strong>Capela Exemplo</strong><br>Rua Fictícia, 100, Cidade Exemplo</p>
+                </section>
+                <section>
+                    <h2>Recepção</h2>
+                    <p><strong>Salão Modelo</strong><br>Avenida Demonstração, 200, Cidade Exemplo</p>
+                </section>
+            </div>
+            <p class="presence-status" id="presenceStatus">Sua presença ainda não foi confirmada.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-confirm" id="confirmPresenceBtn">Confirmar presença</button>
+                <button type="button" class="btn-cancel" id="logoutBtn">Sair</button>
+            </div>
+        </div>
+    </div>
+    <div id="confirmModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+            <h2 id="confirmModalTitle">Você confirma sua presença no casamento de Clara e Miguel?</h2>
+            <p>Na demonstração, a confirmação fica salva apenas neste navegador.</p>
+            <div class="modal-actions">
+                <button id="cancelConfirmBtn" type="button" class="btn-cancel">Cancelar</button>
+                <button id="confirmSubmitBtn" type="button" class="btn-confirm">Confirmar presença</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 6. PAINEL DO ADMINISTRADOR ============ -->
+<section class="view" id="view-admin" data-view="admin" hidden>
+    <div class="page-wrap">
+        <h1 class="page-title">Painel do administrador</h1>
+        <p class="gift-intro">Somente leitura nesta demonstração. Os números combinam dados de exemplo com o que você fez durante o tour.</p>
+        <div class="stats-grid" id="stats"></div>
+        <div class="page-card">
+            <h2 class="card-heading">Confirmações de presença</h2>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead><tr><th scope="col">Convidado</th><th scope="col">Usuário</th><th scope="col">Acompanhantes</th><th scope="col">Situação</th></tr></thead>
+                    <tbody id="guestTable"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="page-card">
+            <h2 class="card-heading">Pedidos de presentes</h2>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead><tr><th scope="col">Comprador</th><th scope="col">Presente</th><th scope="col">Valor</th><th scope="col">Situação</th></tr></thead>
+                    <tbody id="orderTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <p>Modelo de demonstração · Clara &amp; Miguel são personagens fictícios · Fotos: Unsplash</p>
+</footer>
+
+<!-- ============ TOUR ============ -->
+<aside class="tour" id="tour" aria-label="Apresentação guiada" hidden>
+    <div class="tour-head">
+        <span class="tour-step" id="tourStep">Etapa 1 de 6</span>
+        <button type="button" class="tour-toggle" id="tourToggle" aria-expanded="true" aria-controls="tourBody">Ocultar nota</button>
+    </div>
+    <div class="tour-body" id="tourBody">
+        <h2 class="tour-title" id="tourTitle"></h2>
+        <p class="tour-note" id="tourNote"></p>
+    </div>
+    <div class="tour-actions">
+        <button type="button" class="tour-btn" id="tourPrev">Anterior</button>
+        <ol class="tour-dots" id="tourDots" aria-hidden="true"></ol>
+        <button type="button" class="tour-btn tour-btn-next" id="tourNext">Próximo</button>
+    </div>
+</aside>
+
+<script src="js/carousel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

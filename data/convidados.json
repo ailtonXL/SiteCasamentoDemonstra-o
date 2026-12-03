@@ -1,0 +1,26 @@
+{
+  "observacao": "Dados fictícios para demonstração. Nenhuma pessoa real.",
+  "contaDemo": {
+    "usuario": "convidado_demo",
+    "senha": "demo123",
+    "nome": "Gabriel Exemplo"
+  },
+  "convidados": [
+    { "nome": "Gabriel Exemplo", "usuario": "convidado_demo", "confirmado": false, "acompanhantes": 1 },
+    { "nome": "Ana Fictícia", "usuario": "ana_ficticia", "confirmado": true, "acompanhantes": 1 },
+    { "nome": "Bruno Modelo", "usuario": "bruno_modelo", "confirmado": true, "acompanhantes": 0 },
+    { "nome": "Carla Amostra", "usuario": "carla_amostra", "confirmado": false, "acompanhantes": 2 },
+    { "nome": "Diego Teste", "usuario": "diego_teste", "confirmado": true, "acompanhantes": 1 },
+    { "nome": "Elisa Exemplar", "usuario": "elisa_exemplar", "confirmado": true, "acompanhantes": 0 },
+    { "nome": "Fábio Demonstração", "usuario": "fabio_demo", "confirmado": false, "acompanhantes": 0 },
+    { "nome": "Gisele Protótipo", "usuario": "gisele_prototipo", "confirmado": true, "acompanhantes": 2 },
+    { "nome": "Hugo Simulado", "usuario": "hugo_simulado", "confirmado": false, "acompanhantes": 1 },
+    { "nome": "Íris Rascunho", "usuario": "iris_rascunho", "confirmado": true, "acompanhantes": 1 }
+  ],
+  "pedidosExemplo": [
+    { "comprador": "Ana Fictícia", "presente": "Cota da lua de mel", "valor": 300, "status": "Pago (simulado)" },
+    { "comprador": "Diego Teste", "presente": "Jogo de panelas", "valor": 420, "status": "Pago (simulado)" },
+    { "comprador": "Gisele Protótipo", "presente": "Taças para o brinde", "valor": 180, "status": "Aguardando (simulado)" },
+    { "comprador": "Bruno Modelo", "presente": "Presente para os noivos", "valor": 150, "status": "Pago (simulado)" }
+  ]
+}

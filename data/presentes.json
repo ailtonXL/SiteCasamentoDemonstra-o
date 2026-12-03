@@ -1,0 +1,59 @@
+[
+  {
+    "id": "lua-de-mel",
+    "nome": "Cota da lua de mel",
+    "descricao": "Uma contribuição para a viagem dos noivos.",
+    "preco": 300,
+    "imagem": "img/fotos/presente-lua-de-mel.webp",
+    "alt": "Praia ao pôr do sol"
+  },
+  {
+    "id": "jantar",
+    "nome": "Jantar romântico",
+    "descricao": "Uma noite especial para os noivos depois da festa.",
+    "preco": 250,
+    "imagem": "img/fotos/presente-jantar.webp",
+    "alt": "Casal observando a cidade à luz de velas"
+  },
+  {
+    "id": "panelas",
+    "nome": "Jogo de panelas",
+    "descricao": "Para estrear a cozinha da casa nova.",
+    "preco": 420,
+    "imagem": "img/fotos/presente-panelas.webp",
+    "alt": "Panelas sobre a bancada da cozinha"
+  },
+  {
+    "id": "cafeteira",
+    "nome": "Cafeteira expresso",
+    "descricao": "Café fresco para começar bem cada manhã.",
+    "preco": 380,
+    "imagem": "img/fotos/presente-cafeteira.webp",
+    "alt": "Cafeteira expresso preta e prateada"
+  },
+  {
+    "id": "roupa-de-cama",
+    "nome": "Kit de roupa de cama",
+    "descricao": "Lençóis e fronhas de algodão para o novo lar.",
+    "preco": 290,
+    "imagem": "img/fotos/presente-roupa-de-cama.webp",
+    "alt": "Cama arrumada com lençóis claros"
+  },
+  {
+    "id": "brinde",
+    "nome": "Taças para o brinde",
+    "descricao": "Conjunto de taças para celebrar as próximas conquistas.",
+    "preco": 180,
+    "imagem": "img/fotos/presente-brinde.webp",
+    "alt": "Pessoas brindando com taças de vinho"
+  },
+  {
+    "id": "presente-livre",
+    "nome": "Presente para os noivos",
+    "descricao": "Escolha o valor que quiser presentear.",
+    "preco": 0,
+    "valorLivre": true,
+    "imagem": "img/fotos/presente-livre.webp",
+    "alt": "Caixa de presente embrulhada"
+  }
+]
