@@ -26,9 +26,32 @@
         <img src="img/monograma.svg" alt="" class="cover-monogram" width="120" height="120">
         <p class="cover-kicker">Apresentação</p>
         <h1 id="coverTitle">Modelo de site de casamento: demonstração</h1>
-        <p class="cover-lead">Um passeio guiado de 6 etapas pelos recursos do site: página inicial, história do casal, lista de presentes, carrinho com Pix fictício, área do convidado e painel do administrador.</p>
+        <p class="cover-lead">Um passeio guiado de 6 etapas pelos recursos do site: página inicial, história do casal, lista de presentes, carrinho com Pix e cartão de crédito (simulados), área do convidado e painel do administrador. No final, um resumo do que pode ser personalizado.</p>
         <p class="cover-lead cover-small">Nomes, fotos e valores são fictícios. Tudo roda no seu navegador: nada é enviado a um servidor.</p>
         <a class="cover-start" href="#inicio" id="startTour">Iniciar apresentação</a>
+    </div>
+</section>
+
+<!-- ============ ENCERRAMENTO ============ -->
+<section class="cover cover-end" id="fim" data-view="fim" aria-labelledby="endTitle" hidden>
+    <div class="cover-inner">
+        <img src="img/monograma.svg" alt="" class="cover-monogram" width="120" height="120">
+        <p class="cover-kicker">Fim da apresentação</p>
+        <h1 id="endTitle">Seu site, do seu jeito</h1>
+        <p class="end-highlight">Todos os itens deste site são personalizáveis conforme a vontade do cliente: cores, fotos, textos, páginas, lista de presentes e formas de pagamento.</p>
+        <p class="cover-lead">O que você viu nesta demonstração:</p>
+        <ul class="end-features">
+            <li>Página inicial com contagem regressiva e galeria</li>
+            <li>História do casal com fotos</li>
+            <li>Lista de presentes com valor livre</li>
+            <li>Pix e cartão de crédito via Mercado Pago</li>
+            <li>Área do convidado com confirmação de presença</li>
+            <li>Painel do administrador</li>
+        </ul>
+        <div class="end-actions">
+            <a class="cover-start" href="#inicio" id="endReview">Rever apresentação</a>
+            <button type="button" class="end-secondary" id="endCover">Voltar à capa</button>
+        </div>
     </div>
 </section>
 
@@ -169,7 +192,12 @@
                     <label for="buyerName">Seu nome (aparece para os noivos)</label>
                     <input type="text" id="buyerName" name="buyerName" autocomplete="name" placeholder="Ex.: Gabriel Exemplo" required>
                     <p class="field-error" id="buyerError" hidden>Informe um nome para continuar.</p>
-                    <button type="submit" class="btn-primary">Pagar com Pix (fictício)</button>
+                    <fieldset class="pay-methods">
+                        <legend>Forma de pagamento</legend>
+                        <label class="pay-option"><input type="radio" name="payMethod" value="pix" checked> Pix (fictício)</label>
+                        <label class="pay-option"><input type="radio" name="payMethod" value="cartao"> Cartão de crédito (Mercado Pago)</label>
+                    </fieldset>
+                    <button type="submit" class="btn-primary">Continuar para o pagamento</button>
                 </form>
             </div>
         </div>
@@ -184,6 +212,17 @@
             <div class="modal-actions">
                 <button type="button" class="btn-confirm" id="simulatePay">Simular pagamento</button>
                 <button type="button" class="btn-cancel" id="cancelPay">Cancelar</button>
+            </div>
+        </div>
+
+        <div class="page-card pix-card" id="cardCard" hidden>
+            <h2>Cartão de crédito (Mercado Pago): simulação</h2>
+            <p class="demo-payment-note">Na versão real, você seria levado ao checkout do Mercado Pago.</p>
+            <p>Os dados do cartão são digitados só no ambiente seguro do Mercado Pago, nunca neste site. Nesta demonstração nada é cobrado.</p>
+            <p class="pix-total">Valor: <strong id="cardValue">R$ 0,00</strong></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-confirm" id="simulateCard">Simular pagamento aprovado</button>
+                <button type="button" class="btn-cancel" id="cancelCard">Cancelar</button>
             </div>
         </div>
 

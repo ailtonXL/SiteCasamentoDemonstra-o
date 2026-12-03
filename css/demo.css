@@ -3,18 +3,26 @@
 
 :root {
     --banner-h: 44px;
-    --tour-h: 170px;
+    /* Espaço que a barra fixa do tour ocupa no rodapé. Calculado em app.js
+       (updateTourSpace) a partir da altura real da barra. */
+    --tour-space: 0px;
 }
 
-html { scroll-padding-top: 140px; }
+html { scroll-padding-top: 140px; scroll-padding-bottom: var(--tour-space); }
 
 body {
     padding-top: var(--banner-h);
-    padding-bottom: var(--tour-h);
     overflow-x: hidden;
 }
 
-body.is-cover { padding-bottom: 0; }
+/* O rodapé se estende por baixo da barra do tour: o fim da página fica na cor
+   do rodapé, sem faixa vazia, e o texto dele termina logo acima da barra. */
+.footer { padding-bottom: calc(20px + var(--tour-space)); }
+
+/* Em páginas curtas o conteúdo cresce e empurra o rodapé até o fim da tela,
+   para não sobrar faixa vazia abaixo dele. */
+body:not(.is-cover) { display: flex; flex-direction: column; }
+body:not(.is-cover) > main { flex: 1 0 auto; }
 
 .sr-only {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -68,6 +76,7 @@ body.is-cover .footer { display: none; }
 .cover {
     min-height: calc(100vh - var(--banner-h));
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
     padding: 40px 16px;
     background: linear-gradient(180deg, rgba(23,50,77,0.82), rgba(16,40,64,0.94)), url("../img/fotos/hero-mesa.webp") center/cover no-repeat;
@@ -114,6 +123,47 @@ body.is-cover .footer { display: none; }
     transition: transform 0.2s ease, background 0.2s ease;
 }
 .cover-start:hover { background: #d3e6ed; transform: translateY(-1px); }
+
+/* ---------- Encerramento ---------- */
+.end-highlight {
+    margin: 0 auto 22px;
+    max-width: 640px;
+    padding: 18px 22px;
+    border: 2px solid #b0ced9;
+    border-radius: 14px;
+    background: rgba(176, 206, 217, 0.16);
+    font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.6;
+}
+.end-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 6px 18px;
+    max-width: 620px;
+    margin: 0 auto 8px;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+    font-size: 0.95rem;
+}
+.end-features li { padding-left: 22px; position: relative; }
+.end-features li::before { content: "✓"; position: absolute; left: 0; color: #b0ced9; font-weight: 700; }
+.end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.end-secondary {
+    min-height: 52px;
+    margin-top: 18px;
+    padding: 14px 26px;
+    border: 2px solid #b0ced9;
+    border-radius: 12px;
+    background: transparent;
+    color: #f4f9fb;
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+}
+.end-secondary:hover { background: rgba(176, 206, 217, 0.18); }
 
 /* ---------- Navegação ---------- */
 .site-brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.45rem; }
@@ -263,6 +313,21 @@ body.is-cover .footer { display: none; }
 }
 .field-error { color: #bd3b3b; font-size: 0.88rem; }
 
+.pay-methods { display: grid; gap: 8px; margin: 6px 0 4px; padding: 0; border: none; }
+.pay-methods legend { margin-bottom: 6px; font-weight: 500; color: #17324d; font-size: 0.92rem; }
+.checkout-form .pay-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 8px 12px;
+    border: 1px solid #c3d8e1;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.checkout-form .pay-option input { width: 18px; min-height: 0; height: 18px; margin: 0; accent-color: #17324d; }
+.checkout-form .pay-option:has(input:checked) { border-color: #17324d; background: #f0f7fb; }
+
 .cart-empty { display: grid; gap: 12px; justify-items: center; text-align: center; }
 
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
@@ -342,7 +407,7 @@ body.is-cover .footer { display: none; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 700px) {
-    :root { --banner-h: 52px; --tour-h: 260px; }
+    :root { --banner-h: 52px; }
     .demo-banner { font-size: 0.78rem; gap: 8px; justify-content: space-between; text-align: left; }
     .site-nav { padding: 8px 10px; }
     .site-brand-name { font-size: 1.2rem; }

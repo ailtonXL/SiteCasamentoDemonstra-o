@@ -1,6 +1,6 @@
 # Modelo de site de casamento: demonstração
 
-Versão estática, em HTML, CSS e JavaScript puros, de um modelo de site de casamento. Foi feita para apresentação: tem capa, tour guiado em 6 etapas e dados fictícios. Não há servidor, banco de dados nem pagamento real.
+Versão estática, em HTML, CSS e JavaScript puros, de um modelo de site de casamento. Foi feita para apresentação: tem capa, tour guiado em 6 etapas, tela de encerramento e dados fictícios. Não há servidor, banco de dados nem pagamento real.
 
 **Link:** https://ailtonxl.github.io/SiteCasamentoDemonstra-o/
 
@@ -14,9 +14,10 @@ Versão estática, em HTML, CSS e JavaScript puros, de um modelo de site de casa
    1. **Início**: foto de capa, contagem regressiva, carrossel de fotos e atalhos.
    2. **Nossa história**: página do casal com galeria própria.
    3. **Lista de presentes**: adicione um ou mais itens ao carrinho (há um com valor livre).
-   4. **Carrinho e pagamento (Pix fictício)**: informe um nome, clique em *Pagar com Pix (fictício)* e depois em *Simular pagamento*.
+   4. **Carrinho e pagamento**: informe um nome, escolha *Pix (fictício)* ou *Cartão de crédito (Mercado Pago)* e clique em *Continuar para o pagamento*. No Pix aparece o QR ilustrativo e o botão *Simular pagamento*; no cartão aparece o aviso de que, na versão real, o convidado seria levado ao checkout do Mercado Pago, e o botão *Simular pagamento aprovado*. Nenhum dado de cartão é pedido e nada é cobrado.
    5. **Área do convidado**: clique em *Preencher para mim* (conta fictícia `convidado_demo` / `demo123`), entre e confirme presença.
    6. **Painel do administrador**: somente leitura. Mostra estatísticas de exemplo somadas ao que foi feito nas etapas anteriores.
+   7. **Concluir** abre a tela final, que destaca que todos os itens do site são personalizáveis conforme a vontade do cliente e oferece *Rever apresentação* e *Voltar à capa*.
 4. **Reiniciar demo**, na faixa amarela do topo, apaga o carrinho, o login e a confirmação e volta para a capa.
 5. **Ocultar nota** recolhe a explicação do tour para mostrar mais da tela.
 
@@ -36,7 +37,7 @@ Depois acesse http://localhost:8000/. Todos os caminhos são relativos, então o
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `index.html` | Página única com capa, as 6 etapas e o tour |
+| `index.html` | Página única com capa, as 6 etapas, a tela final e o tour |
 | `css/style.css`, `css/navigation.css` | Visual do modelo original (cores, carrossel, navegação, modais) |
 | `css/demo.css` | Faixa de demonstração, capa, tour, cartões e tabelas |
 | `js/carousel.js` | Carrossel do modelo original |

@@ -17,14 +17,15 @@
           note: 'Uma página para os noivos contarem como se conheceram, com galeria própria. O texto e as fotos são editáveis pelo casal.' },
         { view: 'presentes', title: 'Lista de presentes',
           note: 'Os presentes são cadastrados pelo administrador com foto, descrição e valor. Há também a opção de valor livre. Experimente adicionar um item ao carrinho.' },
-        { view: 'carrinho', title: 'Carrinho e pagamento (Pix fictício)',
-          note: 'O convidado revisa o carrinho, informa o nome e gera o pagamento. Aqui o QR é ilustrativo e o pagamento é apenas simulado: nenhum dinheiro é movimentado.' },
+        { view: 'carrinho', title: 'Carrinho e pagamento',
+          note: 'O convidado revisa o carrinho, informa o nome e escolhe a forma de pagamento: o site aceita Pix e cartão de crédito pelo Mercado Pago. Na versão real, o convidado é levado ao checkout seguro do Mercado Pago. Aqui o pagamento é apenas simulado: nenhum dinheiro é movimentado.' },
         { view: 'convidado', title: 'Área do convidado',
           note: 'Somente convidados cadastrados entram. Depois do login aparecem os locais da cerimônia e da recepção e o botão para confirmar presença. Use a conta fictícia mostrada na tela.' },
         { view: 'admin', title: 'Painel do administrador',
           note: 'Os noivos acompanham confirmações e pedidos em um só lugar. Nesta demonstração o painel é somente leitura e mistura dados de exemplo com o que você fez no tour.' }
     ];
     var VIEWS = STEPS.map(function (s) { return s.view; });
+    var END_VIEW = 'fim';
 
     function $(id) { return document.getElementById(id); }
 
@@ -196,7 +197,7 @@
                 state.cart.splice(index, 1);
                 saveState();
                 renderCart();
-                $('pixCard').hidden = true;
+                hidePayCards();
             });
             tbody.appendChild(el('tr', null, [
                 el('td', { text: item.nome }),
@@ -217,32 +218,48 @@
             var name = $('buyerName').value.trim();
             $('buyerError').hidden = !!name;
             if (!name) { $('buyerName').focus(); return; }
+            var checked = document.querySelector('input[name="payMethod"]:checked');
+            var card = checked && checked.value === 'cartao';
+            var target = card ? $('cardCard') : $('pixCard');
             $('pixValue').textContent = money(cartTotal());
-            $('pixCard').hidden = false;
+            $('cardValue').textContent = money(cartTotal());
+            hidePayCards();
             $('orderDone').hidden = true;
-            $('pixCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.hidden = false;
+            // Rola até os botões do pagamento; scroll-padding-bottom (demo.css)
+            // impede que eles parem atrás da barra fixa do tour.
+            target.querySelector('.modal-actions').scrollIntoView({ behavior: 'smooth', block: 'end' });
         });
-        $('cancelPay').addEventListener('click', function () { $('pixCard').hidden = true; });
-        $('simulatePay').addEventListener('click', function () {
-            if (!state.cart.length) return;
-            var order = {
-                id: 'DEMO-' + String(Date.now()).slice(-6),
-                comprador: $('buyerName').value.trim() || 'Convidado da demonstração',
-                presente: state.cart.map(function (i) { return i.nome; }).join(', '),
-                valor: cartTotal(),
-                status: 'Pago (simulado)',
-                seu: true
-            };
-            state.orders.push(order);
-            state.cart = [];
-            saveState();
-            renderCart();
-            renderAdmin();
-            $('pixCard').hidden = true;
-            $('orderId').textContent = order.id;
-            $('orderDone').hidden = false;
-            notify('Pagamento simulado com sucesso. Nenhum valor foi cobrado.');
-        });
+        $('cancelPay').addEventListener('click', hidePayCards);
+        $('cancelCard').addEventListener('click', hidePayCards);
+        $('simulatePay').addEventListener('click', function () { simulatePayment('Pago via Pix (simulado)'); });
+        $('simulateCard').addEventListener('click', function () { simulatePayment('Pago no cartão (simulado)'); });
+    }
+
+    function hidePayCards() {
+        $('pixCard').hidden = true;
+        $('cardCard').hidden = true;
+    }
+
+    function simulatePayment(status) {
+        if (!state.cart.length) return;
+        var order = {
+            id: 'DEMO-' + String(Date.now()).slice(-6),
+            comprador: $('buyerName').value.trim() || 'Convidado da demonstração',
+            presente: state.cart.map(function (i) { return i.nome; }).join(', '),
+            valor: cartTotal(),
+            status: status,
+            seu: true
+        };
+        state.orders.push(order);
+        state.cart = [];
+        saveState();
+        renderCart();
+        renderAdmin();
+        hidePayCards();
+        $('orderId').textContent = order.id;
+        $('orderDone').hidden = false;
+        notify('Pagamento simulado com sucesso. Nenhum valor foi cobrado.');
     }
 
     /* ---------------- Área do convidado ---------------- */
@@ -360,6 +377,7 @@
     /* ---------------- Rotas e tour ---------------- */
     function currentView() {
         var h = (window.location.hash || '').replace('#', '');
+        if (h === END_VIEW) return END_VIEW;
         return VIEWS.indexOf(h) >= 0 ? h : 'capa';
     }
 
@@ -379,11 +397,33 @@
         $('tourToggle').setAttribute('aria-expanded', String(!collapsed));
     }
 
+    /* A barra do tour é fixa e muda de altura (nota aberta/oculta, largura da
+       tela, quebra de texto). O espaço reservado no fim da página acompanha a
+       altura real dela em vez de um valor fixo. */
+    function updateTourSpace() {
+        var tour = $('tour');
+        var space = 0;
+        if (!tour.hidden) {
+            var rect = tour.getBoundingClientRect();
+            space = Math.ceil(window.innerHeight - rect.top) + 12;
+        }
+        document.documentElement.style.setProperty('--tour-space', space + 'px');
+    }
+
+    function watchTourSize() {
+        if (window.ResizeObserver) new ResizeObserver(updateTourSpace).observe($('tour'));
+        window.addEventListener('resize', updateTourSpace);
+    }
+
     function show(view) {
+        var isEnd = view === END_VIEW;
         var isCover = view === 'capa';
-        document.body.classList.toggle('is-cover', isCover);
+        var fullScreen = isCover || isEnd;
+        document.body.classList.toggle('is-cover', fullScreen);
         $('capa').hidden = !isCover;
-        $('tour').hidden = isCover;
+        $('fim').hidden = !isEnd;
+        $('tour').hidden = fullScreen;
+        updateTourSpace();
         document.querySelectorAll('.view').forEach(function (v) {
             v.hidden = v.getAttribute('data-view') !== view;
         });
@@ -392,6 +432,11 @@
             else a.removeAttribute('aria-current');
         });
         if (isCover) { document.title = 'Modelo de site de casamento: demonstração'; return; }
+        if (isEnd) {
+            document.title = 'Fim da apresentação · Demonstração';
+            window.scrollTo(0, 0);
+            return;
+        }
 
         var index = VIEWS.indexOf(view);
         var step = STEPS[index];
@@ -425,23 +470,20 @@
         });
         $('tourNext').addEventListener('click', function () {
             var i = VIEWS.indexOf(currentView());
-            if (i >= STEPS.length - 1) {
-                notify('Fim da apresentação. Use "Reiniciar demo" para começar de novo.', 'info');
-                return;
-            }
-            go(VIEWS[i + 1]);
+            go(i >= STEPS.length - 1 ? END_VIEW : VIEWS[i + 1]);
         });
         $('tourToggle').addEventListener('click', function () {
             state.tourCollapsed = !state.tourCollapsed;
             saveState();
             applyTourCollapsed();
         });
+        $('endCover').addEventListener('click', function () { go('capa'); });
         $('demoReset').addEventListener('click', function () {
             clearState();
             $('buyerName').value = '';
             $('loginUser').value = '';
             $('loginPass').value = '';
-            $('pixCard').hidden = true;
+            hidePayCards();
             $('orderDone').hidden = true;
             renderAll();
             applyTourCollapsed();
@@ -461,6 +503,7 @@
     /* ---------------- Início ---------------- */
     function init() {
         setupTour();
+        watchTourSize();
         setupCart();
         setupGuest();
         applyTourCollapsed();
