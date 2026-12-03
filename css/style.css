@@ -58,6 +58,7 @@ a { color: inherit; text-decoration: none; }
     overflow: hidden;
     width: 100%;
     aspect-ratio: 4 / 3;
+    touch-action: pan-y;
     border-radius: 20px;
     background: transparent;
     border: 1px solid transparent;

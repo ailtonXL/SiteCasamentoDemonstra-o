@@ -21,7 +21,14 @@
         let autoSlide;
 
         function updateCarousel(animate) {
-            if (!animate) carousel.style.transition = 'none';
+            if (!animate) {
+                // Um ajuste sem animação (por exemplo, ao redimensionar no meio de
+                // uma transição) cancela o transitionend; sem isto o carrossel trava.
+                if (currentIndex === 0) currentIndex = items.length;
+                else if (currentIndex === items.length + 1) currentIndex = 1;
+                isAnimating = false;
+                carousel.style.transition = 'none';
+            }
             carousel.style.transform = `translateX(${-currentIndex * wrapper.clientWidth}px)`;
             if (!animate) {
                 carousel.offsetHeight;
@@ -59,6 +66,30 @@
         startAutoSlide();
         wrapper.addEventListener('mouseenter', function() { clearInterval(autoSlide); });
         wrapper.addEventListener('mouseleave', startAutoSlide);
+
+        // Arrastar para o lado no celular troca a foto; arrasto vertical continua rolando a página.
+        let touchStartX = null;
+        let touchStartY = 0;
+        wrapper.addEventListener('touchstart', function(event) {
+            if (event.touches.length !== 1) { touchStartX = null; return; }
+            touchStartX = event.touches[0].clientX;
+            touchStartY = event.touches[0].clientY;
+            clearInterval(autoSlide);
+        }, { passive: true });
+        wrapper.addEventListener('touchend', function(event) {
+            if (touchStartX === null) return;
+            const deltaX = event.changedTouches[0].clientX - touchStartX;
+            const deltaY = event.changedTouches[0].clientY - touchStartY;
+            touchStartX = null;
+            if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                advanceCarousel(deltaX < 0 ? 1 : -1);
+            }
+            startAutoSlide();
+        }, { passive: true });
+        wrapper.addEventListener('touchcancel', function() {
+            touchStartX = null;
+            startAutoSlide();
+        }, { passive: true });
 
         const resizeHandler = function() { updateCarousel(false); };
         window.addEventListener('resize', resizeHandler);
